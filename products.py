@@ -1,8 +1,9 @@
+import secrets
 import sqlite3
 from decimal import Decimal, InvalidOperation
 from uuid import uuid4
 
-from flask import Blueprint, flash, redirect, render_template, request, send_from_directory, url_for
+from flask import Blueprint, flash, redirect, render_template, request, send_from_directory, session, url_for
 from PIL import Image, ImageOps
 
 from store import UPLOADS, db, require, row_or_404
@@ -50,6 +51,12 @@ def save_photo(file):
 @require("Администратор")
 def edit(product_id=None):
     old = row_or_404("SELECT * FROM products WHERE id=?", product_id) if product_id else {}
+    # При открытии второй карточки сохранять можно только последнюю форму
+    if request.method == "GET":
+        session["product_form"] = secrets.token_hex(16)
+    elif not session.get("product_form") or session["product_form"] != request.form.get("editor"):
+        flash("Открыта другая форма. Откройте нужный товар снова")
+        return redirect(url_for("products.catalog"))
     lookups = {key: db().execute(f"SELECT * FROM {table} ORDER BY name").fetchall()
                for key, table in fields.items()}
     form = dict(old)
@@ -84,6 +91,7 @@ def edit(product_id=None):
                         supplier_id,unit_id,price,discount,stock,photo) VALUES(?,?,?,?,?,?,?,?,?,?,?)""", values)
             if previous and added:
                 (UPLOADS / previous).unlink(missing_ok=True)
+            session.pop("product_form", None)
             flash("Товар сохранён")
             return redirect(url_for("products.catalog"))
         except (ValueError, KeyError, InvalidOperation, sqlite3.IntegrityError) as error:
@@ -103,12 +111,16 @@ def edit(product_id=None):
 @products.post("/products/<int:product_id>/delete")
 @require("Администратор")
 def delete(product_id):
+    if not session.get("product_form") or session["product_form"] != request.form.get("editor"):
+        flash("Форма устарела. Откройте товар снова")
+        return redirect(url_for("products.catalog"))
     row = row_or_404("SELECT photo FROM products WHERE id=?", product_id)
     try:
         with db():
             db().execute("DELETE FROM products WHERE id=?", (product_id,))
         if row["photo"]:
             (UPLOADS / row["photo"]).unlink(missing_ok=True)
+        session.pop("product_form", None)
         flash("Товар удалён")
     except sqlite3.IntegrityError:
         flash("Товар есть в заказе, удалить его нельзя")

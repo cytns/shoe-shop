@@ -2,7 +2,7 @@
 {% block content %}
 <a href="{{ url_for('products.catalog') }}">← Назад в каталог</a><h1>{{ title }}</h1>
 <form method="post" enctype="multipart/form-data" class="edit">
-  <input type="hidden" name="token" value="{{ token }}">
+  <input type="hidden" name="editor" value="{{ session.product_form }}"><input type="hidden" name="token" value="{{ token }}">
   <label>ID<input value="{{ number }}" readonly></label>
   {% for key,label in [('article','Артикул'),('name','Название')] %}
   <label>{{ label }}<input required name="{{ key }}" value="{{ form.get(key,'') }}"></label>{% endfor %}
@@ -15,5 +15,5 @@
   {% if old and old.photo %}<img class="preview" alt="Текущее фото" src="{{ url_for('products.photo',name=old.photo) }}">{% endif %}
   <div class="wide"><button class="black">Сохранить товар</button></div>
 </form>
-{% if old %}<form class="remove" method="post" action="{{ url_for('products.delete',product_id=old.id) }}" onsubmit="return confirm('Удалить товар из каталога?')"><input type="hidden" name="token" value="{{ token }}"><button>Удалить товар</button></form>{% endif %}
+{% if old %}<form class="remove" method="post" action="{{ url_for('products.delete',product_id=old.id) }}" onsubmit="return confirm('Удалить товар из каталога?')"><input type="hidden" name="editor" value="{{ session.product_form }}"><input type="hidden" name="token" value="{{ token }}"><button>Удалить товар</button></form>{% endif %}
 {% endblock %}
