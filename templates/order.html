@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<a href="{{ url_for('orders.listing') }}">← Назад к заказам</a><h1>{{ title }}</h1>
+<form method="post" class="edit">
+<input type="hidden" name="token" value="{{ token }}">
+{% for key,label,rows,text in [('user_id','Клиент',customers,'name'),('point_id','Пункт выдачи',points,'address'),('status_id','Статус',statuses,'name')] %}
+<label>{{ label }}<select required name="{{ key }}">{% for r in rows %}<option value="{{ r.id }}" {% if r.id|string==form.get(key,'')|string %}selected{% endif %}>{{ r[text] }}</option>{% endfor %}</select></label>{% endfor %}
+<label>Код получения<input name="code" maxlength="20" required value="{{ form.get('code','') }}"></label>
+{% for key,label in [('ordered','Дата заказа'),('delivery','Дата доставки')] %}<label>{{ label }}<input type="date" name="{{ key }}" required value="{{ form.get(key) or '' }}"></label>{% endfor %}
+<label class="wide">Товары: артикул и количество, по одному в строке<textarea name="items" required rows="4" placeholder="F635R4 2">{{ form.get('items','') }}</textarea></label>
+<div class="wide"><button class="black">Сохранить заказ</button></div>
+</form>
+{% if order_id %}<form class="remove" action="{{ url_for('orders.delete',order_id=order_id) }}" method="post" onsubmit="return confirm('Удалить заказ и его позиции?')"><input type="hidden" name="token" value="{{ token }}"><button>Удалить заказ</button></form>{% endif %}
+{% endblock %}

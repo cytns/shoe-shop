@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="login-panel">
+  <h1>Вход в магазин</h1>
+  <form method="post" class="column">
+    <input type="hidden" name="token" value="{{ token }}">
+    <label>Логин<input name="login" autocomplete="username" required></label>
+    <label>Пароль<input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="black">Войти</button>
+    <button name="guest" value="1" formnovalidate>Войти как гость</button>
+  </form>
+</section>
+{% endblock %}
+{% block script %}<script>sessionStorage.removeItem('shoe-filters')</script>{% endblock %}

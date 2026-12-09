@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="heading"><h1>Каталог обуви</h1>
+{% if session.role == 'Администратор' %}<a class="button black" href="{{ url_for('products.edit') }}">Добавить товар</a>{% endif %}</div>
+{% if session.role in ['Менеджер','Администратор'] %}
+<div class="filters">
+  <label>Поиск<input type="search" id="search" placeholder="Название, артикул или описание"></label>
+  <label>Поставщик<select id="supplier"><option value="">Все поставщики</option>{% for s in suppliers %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></label>
+  <label>Остаток<select id="sort"><option value="">По порядку</option><option value="up">По возрастанию</option><option value="down">По убыванию</option></select></label>
+</div>{% endif %}
+<p class="count" id="count">Товаров: {{ rows|length }}</p>
+<div id="items">
+{% for p in rows %}
+<article class="card {{ 'empty' if not p.stock else 'sale' if p.discount > 15 }}" data-id="{{ p.id }}" data-stock="{{ p.stock }}" data-supplier="{{ p.supplier_id }}" data-search="{{ [p.article,p.name,p.description,p.category,p.maker,p.supplier,p.unit]|join(' ') }}">
+  <img class="product-photo" src="{{ url_for('products.photo',name=p.photo) if p.photo else url_for('static',filename='placeholder.png') }}" alt="{{ p.name }}">
+  <div class="details"><small>{{ p.category }} · {{ p.article }}</small><h2>
+  {% if session.role == 'Администратор' %}<a class="edit-link" href="{{ url_for('products.edit', product_id=p.id) }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</h2>
+  <p>{{ p.description }}</p><p class="meta">Производитель: {{ p.maker }} · Поставщик: {{ p.supplier }}</p>
+  <p class="meta">{% if p.stock %}На складе: {{ p.stock }} {{ p.unit }}{% else %}<strong>Нет в наличии</strong> · 0 {{ p.unit }}{% endif %}</p></div>
+  <div class="price">{% if p.discount %}<small>Скидка {{ p.discount }}%</small><del>{{ p.price|rub }}</del>{% endif %}
+  <strong>{{ ((p.price * (100 - p.discount) + 50) // 100)|rub }}</strong></div>
+</article>{% endfor %}
+</div><p id="no-results" {% if rows %}hidden{% endif %}>Товары не найдены</p>
+{% endblock %}
+{% block script %}{% if session.role in ['Менеджер','Администратор'] %}<script src="{{ url_for('static',filename='catalog.js') }}"></script>{% endif %}{% endblock %}

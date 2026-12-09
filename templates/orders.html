@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<a href="{{ url_for('products.catalog') }}">← В каталог</a>
+<div class="heading"><h1>Заказы</h1>{% if session.role=='Администратор' %}<a class="button black" href="{{ url_for('orders.edit') }}">Добавить заказ</a>{% endif %}</div>
+{% for o in rows %}<article class="order">
+  <div class="heading"><h2>Заказ №{{ o.id }}</h2><strong>{{ o.status }}</strong></div>
+  <p>{{ o.customer }} · Код получения: {{ o.code }}</p>
+  <p>Оформлен: {{ o.ordered or 'Дата не указана' }} · Доставка: {{ o.delivery }}</p>
+  <p>Пункт выдачи: {{ o.address }}</p>
+  <ul>{% for i in items.get(o.id,[]) %}<li>{{ i.article }} · {{ i.name }} × {{ i.quantity }}</li>{% endfor %}</ul>
+  {% if session.role=='Администратор' %}<a href="{{ url_for('orders.edit',order_id=o.id) }}">Изменить заказ №{{ o.id }}</a>{% endif %}
+</article>{% else %}<p>Заказов пока нет</p>{% endfor %}
+{% endblock %}

@@ -1,0 +1,56 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #fff; color: #141414; font: 17px/1.35 "Times New Roman", serif }
+a { color: inherit; text-underline-offset: 3px }
+header { border-bottom: 2px solid #161616 }
+.bar, main { width: min(950px, 100%); margin: auto; padding: 0 24px }
+.bar { min-height: 66px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap }
+.brand { display: flex; align-items: center; gap: 9px; font-size: 25px; font-weight: bold; text-decoration: none }
+.brand img { width: 36px; height: 36px; object-fit: contain; filter: grayscale(1) }
+nav { display: flex; gap: 18px }
+.identity { margin-left: auto; text-align: right }
+.identity small { display: block; font-size: 13px }
+main { margin: 30px auto 60px }
+h1 { margin: 12px 0 20px; font-size: 38px; line-height: 1.15 }
+h2 { margin: 3px 0; font-size: 23px }
+p { margin: 6px 0 }
+.heading { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+button, .button, input, select, textarea { font: inherit; color: inherit; border: 1px solid #444; background: #fff; border-radius: 0; padding: 7px 10px }
+button, .button { display: inline-block; cursor: pointer; text-decoration: none; text-align: center }
+.black { background: #141414; color: white; border-color: #141414 }
+.plain { border: 0; padding: 0; text-decoration: underline }
+button:hover,.button:hover { outline: 1px solid #222 }
+label { display: grid; align-content: start; gap: 4px }
+.filters, .edit, .column { display: grid; gap: 12px }
+.filters { grid-template-columns: 2fr 1fr 1fr; border-top: 1px solid #999; padding-top: 16px }
+input,select,textarea { width: 100%; min-width: 0 }
+.count, .meta, small { color: #484848 }
+.count { margin: 18px 0 8px; font-size: 15px }
+.card { display: grid; grid-template-columns: 128px 1fr 115px; align-items: center; gap: 20px; border: 1px solid #888; margin-bottom: 9px; padding: 14px; position: relative }
+.card[hidden] { display: none }
+.card.sale { border-left: 6px solid black; background: #efefef; padding-left: 9px }
+.card.empty { border-style: dashed; background: #e4e4e4 }
+.product-photo { width: 100%; height: 92px; object-fit: contain; background: white; filter: grayscale(1) }
+.edit-link:after { content: ""; position: absolute; inset: 0 }
+.price { text-align: right; align-self: stretch; display: flex; flex-direction: column; justify-content: center; gap: 4px; white-space: nowrap }
+.price del,.meta { font-size: 15px }
+.price strong { font-size: 19px }
+.login-panel { max-width: 360px; margin: 64px auto; border: 1px solid #222; padding: 25px }
+.login-panel h1 { font-size: 30px }
+.edit { max-width: 760px; grid-template-columns: 1fr 1fr }
+.wide { grid-column: 1 / -1 }
+.preview { width: 110px; height: 75px; object-fit: contain }
+.remove { border-top: 1px solid #bbb; margin-top: 18px; padding-top: 14px }
+.notice { padding: 10px 15px; border-left: 4px solid black; background: #eee; margin-bottom: 16px }
+.order { border: 1px solid #888; padding: 14px 18px; margin: 10px 0 }
+.order ul { padding-left: 22px }
+@media (max-width: 620px) {
+  .bar,main { padding: 0 12px }
+  .bar { gap: 10px; padding-block: 8px }
+  nav { gap: 8px }
+  .identity { font-size: 14px }
+  h1 { font-size: 28px }
+  .filters,.edit { grid-template-columns: 1fr }
+  .card { grid-template-columns: 80px 1fr; gap: 10px }
+  .price { grid-column: 2; text-align: left; flex-direction: row; justify-content: flex-start; flex-wrap: wrap }
+  .heading { flex-wrap: wrap }
+}
